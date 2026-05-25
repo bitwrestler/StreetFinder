@@ -1,5 +1,4 @@
 using ers_config;
-using Microsoft.Extensions.Azure;
 using StreetFinder.Code;
 
 namespace StreetFinder
@@ -21,6 +20,28 @@ namespace StreetFinder
 
             //warm up the data service
             app.Lifetime.ApplicationStarted.Register(() => app.Services.GetService(typeof(IDataAdapter)));
+
+           app.Use(async (ctx, next) =>
+            {
+                var prefix = ctx.Request.Headers["X-Forwarded-Prefix"].FirstOrDefault();
+                if (!string.IsNullOrEmpty(prefix))
+                {
+                    if (!prefix.StartsWith("/"))
+                    {
+                        prefix = "/" + prefix;
+                    }
+                    prefix = prefix.TrimEnd('/');
+
+                    ctx.Request.PathBase = prefix;
+
+                    if (ctx.Request.Path.StartsWithSegments(prefix, out var remainingPath))
+                    {
+                        ctx.Request.Path = remainingPath;
+                    }
+                }
+
+                await next();
+            });
 
             app.UseStaticFiles();
             app.UseRouting();
