@@ -15,7 +15,7 @@ namespace StreetsTests
             coll = TestUtils.GetTestStreetCollection();
         }
 
-        [DataTestMethod]
+        [TestMethod]
         [DataRow("braddock", "bradok")]
         public void Search_Phonetic_ExpectedResults(string realdata, string searchterm)
         {
@@ -24,7 +24,7 @@ namespace StreetsTests
         }
 
 
-        [DataTestMethod]
+        [TestMethod]
         [DataRow("braddock", "bradok")]
         public void Search_DoubleMetaphonePhonetic_ExpectedResults(string realdata, string searchterm)
         {
@@ -34,7 +34,7 @@ namespace StreetsTests
             Assert.IsTrue(h.CompareTo(searchterm));
         }
 
-        [DataTestMethod]
+        [TestMethod]
         [DataRow("braddock", "bradok")]
         public void CompareTo_DoubleMetaphonePhonetic_ExpectedResults(string realdata, string searchterm)
         {

@@ -23,7 +23,7 @@ namespace StreetsTests
             Assert.IsTrue(coll.StreetData.Any());
         }
 
-        [DataTestMethod]
+        [TestMethod]
         [DataRow("avon", 5)]
         [DataRow("bogus", 0)]
         [DataRow("BRUNSWICK FOREST PASS", 1)]
@@ -33,7 +33,7 @@ namespace StreetsTests
             Assert.AreEqual(expectedCount, ret.Count());
         }
 
-        [DataTestMethod]
+        [TestMethod]
         [DataRow("BRUNSWICK FOR*PASS", 1)]
         [DataRow("BRUNSWICK FOR*", 1)]
         [DataRow("*SWICK FOREST PASS", 1)]
@@ -43,7 +43,7 @@ namespace StreetsTests
             Assert.AreEqual(expectedCount, ret.Count());
         }
 
-        [DataTestMethod]
+        [TestMethod]
         [DataRow("BRUNSWICK F", 1)]
         [DataRow("BRUNSWICK", 2)]
         [DataRow("BRUNSWIC*", 2)]
@@ -53,7 +53,7 @@ namespace StreetsTests
             Assert.AreEqual(expectedCount, ret.Count());
         }
 
-        [DataTestMethod]
+        [TestMethod]
         [DataRow("FOREST PATH", 1)]
         [DataRow("FORE* PATH", 1)]
         public void Search_EndsWith_ExpectedResults(string pattern, int expectedCount)
@@ -62,7 +62,7 @@ namespace StreetsTests
             Assert.AreEqual(expectedCount, ret.Count());
         }
 
-        [DataTestMethod]
+        [TestMethod]
         [DataRow("BRADOK", 77)]
         public void Search_Phonetic_CodeProject_ExpectedResults(string pattern, int expectedCount)
         {
@@ -71,7 +71,7 @@ namespace StreetsTests
             Assert.AreEqual(expectedCount, ret.Count());
         }
 
-        [DataTestMethod]
+        [TestMethod]
         [DataRow("BRADOK", 20)]
         public void Search_Phonetic_DoubleMetaphone_ExpectedResults(string pattern, int expectedCount)
         {
